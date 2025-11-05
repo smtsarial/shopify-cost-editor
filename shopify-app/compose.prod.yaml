@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/8.4/Dockerfile.prod
+      args:
+        WWWGROUP: '1000'
+        NODE_VERSION: '22'
+    image: laravel-app:latest
+    environment:
+      APP_ENV: production
+      APP_DEBUG: false
+      WWWUSER: '1000'
+      LARAVEL_SAIL: 1
+      XDEBUG_MODE: 'off'
+    volumes:
+      - ./storage:/var/www/html/storage
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1/favicon.ico || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
